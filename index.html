@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#080d14">
+  <title>天亮前逃離爛公司</title>
+  <link rel="icon" href="./art/badge.svg">
+  <meta name="description" content="員工旅遊變成大逃亡！在哈修塔特拆房子、追老闆、打湖怪，或在中壢躲開過勞殭屍同事趕上末班車。手機、電腦打開就能玩。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="天亮前逃離爛公司">
+  <meta property="og:description" content="員工旅遊變成大逃亡！在哈修塔特拆房子、追老闆、打湖怪，或在中壢躲開過勞殭屍同事趕上末班車。手機、電腦打開就能玩。">
+  <meta property="og:url" content="https://princejonathan.github.io/escape-bad-company/">
+  <meta property="og:image" content="https://princejonathan.github.io/escape-bad-company/art/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="module" crossorigin src="./assets/index-6AhotQjS.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BzjHZkj3.css">
+</head>
+<body>
+  <main id="home">
+    <header>
+      <div class="brand"><img src="./art/badge.svg" alt="">逃離<span>爛公司</span></div>
+      <nav>
+        <button data-action="inventory" aria-label="道具庫"><i data-lucide="briefcase-business"></i><span>道具庫</span></button>
+        <button data-action="help" aria-label="操作說明"><i data-lucide="gamepad-2"></i><span>操作說明</span></button>
+        <span class="separator"></span>
+        <button data-action="sound" aria-label="關閉音效" class="sound"></button>
+        <button data-action="settings" aria-label="設定"><i data-lucide="settings"></i></button>
+      </nav>
+    </header>
+    <section class="hero">
+      <div class="nightKicker">桃園戰役　 /　 02　中壢末班車</div>
+      <h1 class="logoText"><span>天亮前</span><b>逃離爛公司</b></h1>
+      <p>追上老闆，精準投擲，別誤傷路人！</p>
+      <button class="launch" data-action="start"><span><i data-lucide="play"></i>開始遊戲</span></button>
+    </section>
+    <section id="destinations" aria-label="選擇地圖">
+      <div class="sectionTitle">
+        <h2><i data-lucide="map"></i>選擇地圖</h2>
+        <div class="rule"></div>
+        <button data-action="records" class="record" aria-label="查看各地圖最高分"><i data-lucide="trophy"></i>最高分 <strong id="best">0</strong></button>
+      </div>
+      <div class="cards"></div>
+    </section>
+  </main>
+  <canvas hidden id="view" aria-label="第一人稱遊戲畫面" tabindex="-1"></canvas>
+  <section hidden id="loading">
+    <div class="location"><i data-lucide="map-pin"></i><span></span></div>
+    <h2></h2>
+    <div class="loadTrack"><i></i></div>
+    <p>正在載入場景</p>
+  </section>
+  <div hidden id="intro">
+    <div class="location"><i data-lucide="map-pin"></i><span></span></div>
+    <button data-action="skip">跳過 <i data-lucide="skip-forward"></i></button>
+    <div class="subtitle"><small>老闆</small><p></p></div>
+  </div>
+  <section hidden id="hud">
+    <div class="stats">
+      <div class="timer"><i data-lucide="timer"></i><strong id="clock"></strong></div>
+      <div class="score">分數 <strong id="score"></strong></div>
+      <div class="bystanders"><i data-lucide="users-round"></i>誤傷 <strong id="injured"></strong></div>
+    </div>
+    <button class="pause" data-action="pause" aria-label="暫停遊戲"><i data-lucide="pause"></i></button>
+    <div id="bossLabel"><span>老闆</span> <strong></strong><div><div></div></div><i></i></div>
+    <div id="direction"><i data-lucide="chevron-up"></i></div>
+    <div id="aim"><b></b><b></b><b></b><b></b></div>
+    <div id="words" aria-hidden="true"></div>
+    <div id="feedback"></div>
+    <div class="inventoryBar"></div>
+    <div id="toast"></div>
+    <div id="tip"></div>
+    <div id="holiday" hidden><div id="ruin"></div><div id="bill"></div><button data-action="camera" aria-label="拿出手機拍照"><i data-lucide="camera"></i>拍照<kbd>C</kbd></button></div>
+    <div id="hideOverlay" hidden><span>在店裡　外面的人看不到你</span></div>
+    <div id="streetSub" hidden><b></b><span></span></div>
+    <div id="talk" hidden>
+      <div class="speaker"><b></b><span class="say"></span></div>
+      <div class="choices">
+        <button data-action="talk" data-id="0"><kbd>1</kbd><b></b><small></small></button>
+        <button data-action="talk" data-id="1"><kbd>2</kbd><b></b><small></small></button>
+        <button data-action="talk" data-id="2"><kbd>3</kbd><b></b><small></small></button>
+        <button data-action="talk" data-id="3"><kbd>4</kbd><b></b><small></small></button>
+      </div>
+    </div>
+    <div id="phone" hidden>
+      <div class="lens"><span class="who"></span><strong class="count"></strong><i></i><i></i><i></i><i></i></div>
+      <div class="poses">
+        <button data-action="pose" data-id="0"><kbd>1</kbd>比讚</button>
+        <button data-action="pose" data-id="1"><kbd>2</kbd>比耶</button>
+        <button data-action="pose" data-id="2"><kbd>3</kbd>歡呼</button>
+        <button data-action="pose" data-id="3"><kbd>4</kbd>耍帥</button>
+        <button data-action="gather"><kbd>G</kbd>大家一起來</button>
+      </div>
+      <div class="keys">
+        <button data-action="camera" aria-label="收起手機"><i data-lucide="x"></i><small>收起</small></button>
+        <button class="shutter" data-action="shutter" aria-label="拍照"></button>
+        <button data-action="flip" aria-label="翻轉鏡頭"><i data-lucide="switch-camera"></i><small>翻轉</small></button>
+        <span class="roll"></span>
+      </div>
+    </div>
+    <div id="battle" hidden>
+      <div class="foe"><b>湖怪</b><i><div></div></i></div>
+      <div class="hull"><b>船身</b><i><div></div></i></div>
+      <p></p>
+    </div>
+    <div id="reel" hidden>
+      <div class="pull"><b>拉力</b><i><div></div></i></div>
+      <div class="haul"><b>收線</b><i><div></div></i></div>
+      <small>按住收線，紅色快滿就放開</small>
+    </div>
+    <div id="cinema"><i></i><i></i><button data-action="skipshow">跳過 <kbd>空白鍵</kbd></button></div>
+    <div id="flash"></div>
+    <div id="print" hidden><img alt=""><b></b><span></span></div>
+    <div id="paris" hidden>
+      <div class="missionCard"><b></b><span></span><strong id="ammo" hidden></strong></div>
+      <button id="interact"></button>
+      <button id="special" data-action="trick" hidden></button>
+      <div id="charge" hidden><div></div></div>
+      <div id="rescue" hidden>
+        <div id="route"></div><div id="staff"></div><div id="partner"></div>
+        <div id="teamStatus"></div><div id="hazard" hidden></div>
+      </div>
+      <div id="duel" hidden>
+        <div class="duelStatus"><span>反擊 <b></b></span><span>失誤 <b></b></span></div>
+        <strong></strong>
+        <div class="gauge"><div></div><i></i></div>
+        <button id="duelHit">反擊</button>
+      </div>
+    </div>
+    <div id="cityHUD" hidden>
+      <div id="trip">
+        <div><b id="district"></b><span id="distance"></span></div>
+        <span id="directive"></span><i id="stageBar"></i>
+      </div>
+      <div id="tallyBox"><b id="tally"></b><div id="enemies"></div></div>
+      <div id="crew">
+        <div id="mate0"><b>你</b><strong></strong><i></i></div>
+        <div id="mate1"><b>阿豪</b><strong></strong><i></i></div>
+        <div id="mate2"><b>小芸</b><strong></strong><i></i></div>
+        <div id="mate3"><b>大熊</b><strong></strong><i></i></div>
+      </div>
+      <span id="ally1" class="unit"></span><span id="ally2" class="unit"></span><span id="ally3" class="unit"></span>
+      <span id="elite0" class="unit hostile"></span><span id="elite1" class="unit hostile"></span>
+      <div id="dangerArc" hidden></div><div id="cue" hidden></div>
+      <div id="mag"></div><button id="shove" aria-label="推擊">推擊<i id="energy"></i></button>
+    </div>
+    <div class="touch">
+      <div id="stick"><div></div></div>
+      <button id="fire" aria-label="投擲"><i data-lucide="crosshair"></i></button>
+      <button id="jump" aria-label="跳躍">跳</button>
+    </div>
+  </section>
+  <dialog id="modal">
+    <div class="modalHead">
+      <h2></h2><button data-action="dismiss" aria-label="關閉"><i data-lucide="x"></i></button>
+    </div>
+    <div id="content"></div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,16 @@
+Poly Haven CC0 textures and skies | https://polyhaven.com/license
+stone https://polyhaven.com/a/white_sandstone_blocks_02
+plaster https://polyhaven.com/a/white_plaster_02
+brick https://polyhaven.com/a/red_bricks_02
+roof https://polyhaven.com/a/grey_roof_tiles
+wood https://polyhaven.com/a/wood_table_001
+grass https://polyhaven.com/a/grass_ground
+asphalt https://polyhaven.com/a/asphalt_02
+tile https://polyhaven.com/a/granite_tile_03
+place https://polyhaven.com/a/large_grey_tiles
+cobble https://polyhaven.com/a/cobblestone_floor_08
+slate https://polyhaven.com/a/floor_pavement
+https://polyhaven.com/a/qwantani_late_afternoon_puresky
+https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky
+https://polyhaven.com/a/belfast_sunset_puresky
+https://polyhaven.com/a/lago_disola

@@ -1,0 +1,12 @@
+Character faces
+
+The modified face meshes, jaw morph and texture atlas excerpts in this folder
+derive from MakeHuman's hm08 mesh, macrodetail and expression targets, and the
+middleage_asian_male and young_caucasian_female2 face textures in the system
+assets pack. These source assets are released under CC0 1.0 Universal.
+
+MakeHuman Community
+https://github.com/makehumancommunity/makehuman/tree/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data
+https://github.com/makehumancommunity/makehuman/blob/master/LICENSE.ASSETS.md
+https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html
+https://creativecommons.org/publicdomain/zero/1.0/
