@@ -6,21 +6,22 @@
   <meta name="theme-color" content="#080d14">
   <title>天亮前逃離爛公司</title>
   <link rel="icon" href="./art/badge.svg">
-  <meta name="description" content="員工旅遊變成大逃亡！在哈修塔特拆房子、追老闆、打湖怪，或在中壢躲開過勞殭屍同事趕上末班車。手機、電腦打開就能玩。">
+  <meta name="description" content="員工旅遊變成大逃亡！在哈修塔特拆房子、打湖怪，到台北騎機車撞店面、用夾娃娃機夾老闆，或在中壢躲開過勞殭屍同事趕上末班車。手機、電腦打開就能玩。">
   <meta property="og:type" content="website">
   <meta property="og:title" content="天亮前逃離爛公司">
-  <meta property="og:description" content="員工旅遊變成大逃亡！在哈修塔特拆房子、追老闆、打湖怪，或在中壢躲開過勞殭屍同事趕上末班車。手機、電腦打開就能玩。">
+  <meta property="og:description" content="員工旅遊變成大逃亡！在哈修塔特拆房子、打湖怪，到台北騎機車撞店面、用夾娃娃機夾老闆，或在中壢躲開過勞殭屍同事趕上末班車。手機、電腦打開就能玩。">
   <meta property="og:url" content="https://princejonathan.github.io/escape-bad-company/">
   <meta property="og:image" content="https://princejonathan.github.io/escape-bad-company/art/share.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="module" crossorigin src="./assets/index-6AhotQjS.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BzjHZkj3.css">
+  <script type="module" crossorigin src="./assets/index-DDfez7-g.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BCOzzt-R.css">
 </head>
 <body>
   <main id="home">
     <header>
       <div class="brand"><img src="./art/badge.svg" alt="">逃離<span>爛公司</span></div>
       <nav>
+        <button data-action="passport" aria-label="護照"><i data-lucide="book-user"></i><span>護照</span></button>
         <button data-action="inventory" aria-label="道具庫"><i data-lucide="briefcase-business"></i><span>道具庫</span></button>
         <button data-action="help" aria-label="操作說明"><i data-lucide="gamepad-2"></i><span>操作說明</span></button>
         <span class="separator"></span>
@@ -50,6 +51,7 @@
     <div class="loadTrack"><i></i></div>
     <p>正在載入場景</p>
   </section>
+  <section hidden id="journey"></section>
   <div hidden id="intro">
     <div class="location"><i data-lucide="map-pin"></i><span></span></div>
     <button data-action="skip">跳過 <i data-lucide="skip-forward"></i></button>
@@ -103,11 +105,17 @@
       <div class="hull"><b>船身</b><i><div></div></i></div>
       <p></p>
     </div>
+    <div id="claw" hidden>
+      <div class="top"><b></b><span></span></div>
+      <div class="bar"><i class="zone"><i></i></i><i class="needle"></i></div>
+      <small></small>
+    </div>
     <div id="reel" hidden>
       <div class="pull"><b>拉力</b><i><div></div></i></div>
       <div class="haul"><b>收線</b><i><div></div></i></div>
       <small>按住收線，紅色快滿就放開</small>
     </div>
+    <div id="medalPop" hidden></div>
     <div id="cinema"><i></i><i></i><button data-action="skipshow">跳過 <kbd>空白鍵</kbd></button></div>
     <div id="flash"></div>
     <div id="print" hidden><img alt=""><b></b><span></span></div>
